@@ -27,6 +27,7 @@ set(LIBRARIES
     lxqt
     lxqt-globalkeys
     lxqt-globalkeys-ui
+    Qt6Xdg
     Qt6::Xml
     Qt6::DBus
 )

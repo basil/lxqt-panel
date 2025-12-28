@@ -45,6 +45,7 @@
 #include <QMimeData>
 #include <XdgIcon>
 #include <QFile>
+#include <XdgProcess>
 
 #include <QApplication>
 #include <QClipboard>
@@ -300,7 +301,7 @@ void LXQtFancyMenuWindow::activateAppAtIndex(const QModelIndex &idx)
     if(!app)
         return;
 
-    app->desktopFileCache.startDetached();
+    app->desktopFileCache.startDetached(QStringList(), QStringLiteral("app.slice"));
     hide();
 }
 
@@ -708,7 +709,7 @@ void LXQtFancyMenuWindow::keyPressEvent(QKeyEvent *e)
 
 void LXQtFancyMenuWindow::runCommandHelper(const QString &cmd)
 {
-    if(QProcess::startDetached(cmd, QStringList()))
+    if(XdgProcess::startDetached(cmd, QStringList(), QString(), QStringLiteral("app.slice")))
     {
         hide();
     }

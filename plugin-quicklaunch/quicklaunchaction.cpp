@@ -35,6 +35,7 @@
 #include <XdgDesktopFile>
 #include <XdgIcon>
 #include <XdgMimeType>
+#include <XdgProcess>
 
 
 QuickLaunchAction::QuickLaunchAction(const QString & name,
@@ -132,7 +133,7 @@ void QuickLaunchAction::execAction(QString additionalAction)
         case ActionLegacy:
         {
             QStringList args = QProcess::splitCommand(exec);
-            QProcess::startDetached(args.takeFirst(), args);
+            XdgProcess::startDetached(args.takeFirst(), args, QString(), QStringLiteral("app.slice"));
             break;
         }
         case ActionXdg:
@@ -141,7 +142,7 @@ void QuickLaunchAction::execAction(QString additionalAction)
             if(xdg.load(exec))
             {
                 if (additionalAction.isEmpty())
-                    xdg.startDetached();
+                    xdg.startDetached(QStringList(), QStringLiteral("app.slice"));
                 else
                     xdg.actionActivate(additionalAction, QStringList{});
             }

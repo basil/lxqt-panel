@@ -36,6 +36,7 @@
 #include <QToolTip>
 
 #include <XdgIcon>
+#include <XdgProcess>
 #include "../panel/ilxqtpanel.h"
 #include "../panel/ilxqtpanelplugin.h"
 
@@ -141,7 +142,7 @@ void VolumeButton::hideVolumeSlider()
 
 void VolumeButton::handleMixerLaunch()
 {
-    QProcess::startDetached(m_mixerCommand, m_mixerParams);
+    XdgProcess::startDetached(m_mixerCommand, m_mixerParams, QString(), QStringLiteral("app.slice"));
 }
 
 void VolumeButton::handleStockIconChanged(const QString &iconName)

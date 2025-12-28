@@ -27,7 +27,7 @@
 #include <LXQt/Globals>
 
 #include <QDebug>
-#include <QProcess>
+#include <XdgProcess>
 
 #include "kbdstateconfig.h"
 #include "ui_kbdstateconfig.h"
@@ -110,5 +110,5 @@ void KbdStateConfig::save()
 
 void KbdStateConfig::configureLayouts()
 {
-    QProcess::startDetached(QL1S("lxqt-config-input"), QStringList() << QL1S("--show-page") << QL1S("Keyboard Layout"));
+    XdgProcess::startDetached(QL1S("lxqt-config-input"), QStringList() << QL1S("--show-page") << QL1S("Keyboard Layout"), QString(), QStringLiteral("app.slice"));
 }

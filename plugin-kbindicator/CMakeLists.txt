@@ -48,6 +48,7 @@ set(SOURCES
 set(LIBRARIES
     ${LIBRARIES}
     ${XCB_LIBRARIES}
+    Qt6Xdg
     XKBCommon::XKBCommon
     XKBCommon::X11
     Qt6::Xml

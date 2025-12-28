@@ -34,6 +34,7 @@
 #include <QIcon>
 #include <QFileInfo>
 #include <LXQt/Globals>
+#include <XdgProcess>
 
 #include <algorithm>
 
@@ -357,7 +358,7 @@ void LXQtCustomCommand::runDetached(QString command)
 {
 #if (QT_VERSION >= QT_VERSION_CHECK(5,15,0))
     QStringList args = QProcess::splitCommand(command);
-    QProcess::startDetached(args.takeFirst(), args);
+    XdgProcess::startDetached(args.takeFirst(), args, QString(), QStringLiteral("app.slice"));
 #else
     QProcess::startDetached(command);
 #endif

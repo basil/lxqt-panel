@@ -37,6 +37,7 @@
 #include <QIcon>
 
 #include <XdgIcon>
+#include <XdgProcess>
 
 DirectoryMenu::DirectoryMenu(const ILXQtPanelPluginStartupInfo &startupInfo) :
     QObject(),
@@ -102,7 +103,7 @@ void DirectoryMenu::openDirectory(const QString& path)
 void DirectoryMenu::openInTerminal(const QString& path)
 {
     // Execute the default terminal program in the given working directory
-    QProcess::startDetached(mDefaultTerminal, QStringList(), QDir::toNativeSeparators(path));
+    XdgProcess::startDetached(mDefaultTerminal, QStringList(), QDir::toNativeSeparators(path), QStringLiteral("app.slice"));
 }
 
 void DirectoryMenu::addMenu(QString path)
